@@ -1,2 +1,6 @@
 # Groupe1_DAT
 Rédaction du DAT pour la validation du bloc 3. 
+# git installtion de projet 
+1. clon ele depo 
+   git clone ....
+2. acceredr au dossier ......

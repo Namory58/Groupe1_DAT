@@ -30,14 +30,8 @@ Déploiement et Flux de Communication
 Enfin, les échanges entre les interfaces clientes et le serveur utilisent principalement le format FormData, afin de gérer efficacement l’envoi de données mixtes (textes et fichiers). Lorsqu’un utilisateur soumet un formulaire, les données sont capturées par React.js puis transmises via une requête HTTP POST vers l’API Nest.js. Le Back-end traite ensuite les informations reçues, effectue les validations nécessaires et enregistre les données dans MongoDB après validation par Mongoose.
 
 
-# git installtion de projet 
-1. clon ele depo 
-   git clone ....
-2. acceredr au dossier ......
-
-2. BC3.1 : Installation et Configuration
-Auteur : Patrick Jovani KAMGAING DOMEGNE
-2.1. Environnement et Architecture Technique
+# Installation et Configuration 
+Environnement et Architecture Technique
 L'infrastructure de CYNA est basée sur une architecture Full Stack TypeScript, garantissant une cohérence de typage du Frontend et Backend. L'application est séparée en deux dépôts Git distincts et entièrement conteneurisée pour assurer un déploiement rapide et identique sur n'importe quel environnement (développement, test, production).
 2.2. Stack Technologique intégrée
 Frontend : React.js avec Tailwind CSS.
@@ -49,42 +43,50 @@ Versionnage & DevOps : Git (deux dépôts séparés) et Docker pour l'orchestrat
 Docker et Docker Compose (version 2.0+)
 Git
 Un compte Stripe (clés de test) et un compte Mailtrap (identifiants SMTP).
-2.4. Procédure de déploiement
+
+# Procédure de déploiement
+
 Étape 1 : Récupération du projet (Deux dépôts)
 Bash (Terminal)
+
 # Récupération du Frontend
-git clone  https://github.com/Nagoloum/Frontend_cyna.git 
+
+   git clone  https://github.com/Nagoloum/Frontend_cyna.git 
 
 # Récupération du Backend
+
 git clone https://github.com/NYAMSI10/cyna_backend.git 
 
 Étape 2 : Configuration des Variables d'Environnement
 La sécurité de CYNA repose sur la séparation des secrets et du code. Créez un fichier .env.local à la racine du backend :
 Extrait de code
+
 # Database
+
 MONGODB_URI= mongodb://localhost:27017/cynabackend
 
 # Stripe (Clés de test)
+
 STRIPE_SECRET_KEY= votre_cle_secrete_stripe_ici
 
-
 # Mailtrap (SMTP)
+
 MAILTRAP_USER= XXXXXXXXXXXXXX
 MAILTRAP_PASS= XXXXXXXXXXXXXX
 
 # App
-NEXT_PUBLIC_BASE_URL=http://localhost:3000/API/docs 
 
+NEXT_PUBLIC_BASE_URL=http://localhost:3000/API/docs 
 Étape 3 : Lancement de l'infrastructure Docker
 Cette commande construit les images (Next.js, MongoDB) et lance les services en arrière-plan.
 Bash (Terminal)
 docker-compose up -d --build
 
-2.5. Vérification et Accès aux services
+# Vérification et Accès aux services
 Service
 Accès
 Description
-Application CYNA
+Application CYNA  
 http://localhost:3000/API/docs 
 Interface client et API Next.js
 Base de données
@@ -97,7 +99,7 @@ Boîte Mailtrap
 mailtrap.io/inboxes 
 Vérification des emails envoyés par CYNA
 
-2.6. Maintenance et Logs
+# Maintenance et Logs
 Pour surveiller le bon fonctionnement du backend TypeScript et de la base de données :
 Visualiser les logs en direct : docker-compose logs -f
 Accéder au shell du container Backend : docker exec -it cyna_backend sh

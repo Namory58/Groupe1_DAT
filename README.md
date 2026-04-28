@@ -16,3 +16,71 @@ Enfin, les échanges entre les interfaces clientes et le serveur utilisent princ
 1. clon ele depo 
    git clone ....
 2. acceredr au dossier ......
+
+2. BC3.1 : Installation et Configuration
+Auteur : Patrick Jovani KAMGAING DOMEGNE
+2.1. Environnement et Architecture Technique
+L'infrastructure de CYNA est basée sur une architecture Full Stack TypeScript, garantissant une cohérence de typage du Frontend et Backend. L'application est séparée en deux dépôts Git distincts et entièrement conteneurisée pour assurer un déploiement rapide et identique sur n'importe quel environnement (développement, test, production).
+2.2. Stack Technologique intégrée
+Frontend : React.js avec Tailwind CSS.
+Backend : Next.js (API Routes) écrit en TypeScript.
+Base de données : MongoDB (NoSQL) géré via Docker.
+Services tiers : Stripe (Paiements) et Mailtrap (Tests d'emails).
+Versionnage & DevOps : Git (deux dépôts séparés) et Docker pour l'orchestration.
+2.3. Prérequis Système
+Docker et Docker Compose (version 2.0+)
+Git
+Un compte Stripe (clés de test) et un compte Mailtrap (identifiants SMTP).
+2.4. Procédure de déploiement
+Étape 1 : Récupération du projet (Deux dépôts)
+Bash (Terminal)
+# Récupération du Frontend
+git clone  https://github.com/Nagoloum/Frontend_cyna.git 
+
+# Récupération du Backend
+git clone https://github.com/NYAMSI10/cyna_backend.git 
+
+Étape 2 : Configuration des Variables d'Environnement
+La sécurité de CYNA repose sur la séparation des secrets et du code. Créez un fichier .env.local à la racine du backend :
+Extrait de code
+# Database
+MONGODB_URI= mongodb://localhost:27017/cynabackend
+
+# Stripe (Clés de test)
+STRIPE_SECRET_KEY= votre_cle_secrete_stripe_ici
+
+
+# Mailtrap (SMTP)
+MAILTRAP_USER= XXXXXXXXXXXXXX
+MAILTRAP_PASS= XXXXXXXXXXXXXX
+
+# App
+NEXT_PUBLIC_BASE_URL=http://localhost:3000/API/docs 
+
+Étape 3 : Lancement de l'infrastructure Docker
+Cette commande construit les images (Next.js, MongoDB) et lance les services en arrière-plan.
+Bash (Terminal)
+docker-compose up -d --build
+
+2.5. Vérification et Accès aux services
+Service
+Accès
+Description
+Application CYNA
+http://localhost:3000/API/docs 
+Interface client et API Next.js
+Base de données
+localhost:27017 
+Instance MongoDB isolée
+Console Stripe
+dashboard.stripe.com 
+Suivi des transactions de test
+Boîte Mailtrap
+mailtrap.io/inboxes 
+Vérification des emails envoyés par CYNA
+
+2.6. Maintenance et Logs
+Pour surveiller le bon fonctionnement du backend TypeScript et de la base de données :
+Visualiser les logs en direct : docker-compose logs -f
+Accéder au shell du container Backend : docker exec -it cyna_backend sh
+Arrêter proprement l'infrastructure : docker-compose down

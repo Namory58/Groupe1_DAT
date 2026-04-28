@@ -16,7 +16,6 @@ Architecture Globale des Données
    [ Modèle Conceptuel des Données (MCD) de la plateforme Cyna ]
 
 Choix Technologiques 
-   
    Pour la partie Front-end, le projet s’appuie sur React.js et Tailwind CSS. React.js permet de développer des composants réutilisables garantissant une interface cohérente, performante et facilement maintenable. En complément, Tailwind CSS facilite la création d’une interface moderne, responsive et adaptée aux différents supports.
    Concernant le Back-end, nous utilisons Nest.js associé à TypeScript. Cette architecture modulaire améliore l’organisation, la maintenabilité et l’évolutivité de l’application. De plus, TypeScript renforce la fiabilité du développement en réduisant les erreurs, tandis que Swagger permet de générer automatiquement la documentation des API.
    Pour la gestion des données, le choix s’est porté sur MongoDB avec Mongoose. MongoDB apporte une grande flexibilité pour le stockage des données, tandis que Mongoose assure leur validation et leur cohérence avant l’enregistrement.

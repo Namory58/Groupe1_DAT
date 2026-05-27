@@ -30,77 +30,161 @@ Déploiement et Flux de Communication
 Enfin, les échanges entre les interfaces clientes et le serveur utilisent principalement le format FormData, afin de gérer efficacement l’envoi de données mixtes (textes et fichiers). Lorsqu’un utilisateur soumet un formulaire, les données sont capturées par React.js puis transmises via une requête HTTP POST vers l’API Nest.js. Le Back-end traite ensuite les informations reçues, effectue les validations nécessaires et enregistre les données dans MongoDB après validation par Mongoose.
 
 
-# Installation et Configuration 
-Environnement et Architecture Technique
-L'infrastructure de CYNA est basée sur une architecture Full Stack TypeScript, garantissant une cohérence de typage du Frontend et Backend. L'application est séparée en deux dépôts Git distincts et entièrement conteneurisée pour assurer un déploiement rapide et identique sur n'importe quel environnement (développement, test, production).
-2.2. Stack Technologique intégrée
-Frontend : React.js avec Tailwind CSS.
-Backend : Next.js (API Routes) écrit en TypeScript.
-Base de données : MongoDB (NoSQL) géré via Docker.
-Services tiers : Stripe (Paiements) et Mailtrap (Tests d'emails).
-Versionnage & DevOps : Git (deux dépôts séparés) et Docker pour l'orchestration.
-2.3. Prérequis Système
-Docker et Docker Compose (version 2.0+)
-Git
-Un compte Stripe (clés de test) et un compte Mailtrap (identifiants SMTP).
+# 🛠️ Installation et Configuration
 
-# Procédure de déploiement
+Cette section décrit les étapes nécessaires pour installer, configurer et lancer localement l'écosystème complet de la plateforme **CYNA** (Frontend et Backend).
 
-Étape 1 : Récupération du projet (Deux dépôts)
-Bash (Terminal)
+---
 
-# Récupération du Frontend
+## 🏗️ Architecture & Prérequis Techniques
 
-   git clone  https://github.com/Nagoloum/Frontend_cyna.git 
+L'infrastructure de CYNA repose sur une architecture **Full Stack TypeScript**, garantissant une cohérence de typage et une maintenabilité optimale de bout en bout.
 
-# Récupération du Backend
+### 🧰 Stack Technologique Intégrée
 
-git clone https://github.com/NYAMSI10/cyna_backend.git 
+* **Frontend** : [React.js](https://react.dev/) (Single Page Application) orchestré avec [Vite](https://vite.dev/) et stylisé avec [Tailwind CSS](https://tailwindcss.com/).
+* **Backend** : [Nest.js](https://nestjs.com/) (Framework Node.js progressif) écrit en TypeScript avec validation de données robuste via `class-validator` et documentation d'API auto-générée par [Swagger](https://swagger.io/).
+* **Base de Données** : [MongoDB](https://www.mongodb.com/) (NoSQL) modélisé et géré via l'ORM [Mongoose](https://mongoosejs.com/).
+* **Services Tiers** : [Stripe](https://stripe.com/) pour la passerelle de paiement sécurisée et [Mailtrap](https://mailtrap.io/) pour l'interception et le test d'emails SMTP en développement.
+* **DevOps** : [Docker](https://www.docker.com/) et [Docker Compose](https://docs.docker.com/compose/) pour l'isolation et la conteneurisation de la base de données.
 
-Étape 2 : Configuration des Variables d'Environnement
-La sécurité de CYNA repose sur la séparation des secrets et du code. Créez un fichier .env.local à la racine du backend :
-Extrait de code
+### 📋 Prérequis Système
 
-# Database
+Avant de commencer, assurez-vous d'avoir installé les outils suivants sur votre poste :
 
-MONGODB_URI= mongodb://localhost:27017/cynabackend
+* **Node.js** (version 18.x ou supérieure recommandée)
+* **npm** (inclus avec Node) ou **yarn**
+* **Docker Desktop** avec **Docker Compose** actif
+* **Git** pour le clonage des dépôts
 
-# Stripe (Clés de test)
+---
 
-STRIPE_SECRET_KEY= votre_cle_secrete_stripe_ici
+## 🚀 Procédure de Déploiement Pas à Pas
 
-# Mailtrap (SMTP)
+### 📥 Étape 1 : Récupération des Dépôts
 
-MAILTRAP_USER= XXXXXXXXXXXXXX
-MAILTRAP_PASS= XXXXXXXXXXXXXX
+CYNA est divisé en deux dépôts Git distincts pour séparer proprement le client et le serveur. Clonez les dépôts dans votre espace de travail :
 
-# App
+```bash
+# 1. Cloner le dépôt Frontend
+git clone https://github.com/Nagoloum/Frontend_cyna.git
 
-NEXT_PUBLIC_BASE_URL=http://localhost:3000/API/docs 
-Étape 3 : Lancement de l'infrastructure Docker
-Cette commande construit les images (Next.js, MongoDB) et lance les services en arrière-plan.
-Bash (Terminal)
-docker-compose up -d --build
+# 2. Cloner le dépôt Backend
+git clone https://github.com/NYAMSI10/cyna_backend.git
+```
 
-# Vérification et Accès aux services
-Service
-Accès
-Description
-Application CYNA  
-http://localhost:3000/API/docs 
-Interface client et API Next.js
-Base de données
-localhost:27017 
-Instance MongoDB isolée
-Console Stripe
-dashboard.stripe.com 
-Suivi des transactions de test
-Boîte Mailtrap
-mailtrap.io/inboxes 
-Vérification des emails envoyés par CYNA
+---
 
-# Maintenance et Logs
-Pour surveiller le bon fonctionnement du backend TypeScript et de la base de données :
-Visualiser les logs en direct : docker-compose logs -f
-Accéder au shell du container Backend : docker exec -it cyna_backend sh
-Arrêter proprement l'infrastructure : docker-compose down
+### 🔑 Étape 2 : Configuration des Variables d'Environnement
+
+La sécurité de CYNA repose sur une séparation stricte des secrets et du code. Chaque module requiert son propre fichier de configuration.
+
+#### ⚙️ Configuration du Backend (`cyna_backend/.env`)
+Créez un fichier `.env` à la racine du répertoire `cyna_backend` :
+
+```env
+# URL de connexion à la base de données MongoDB conteneurisée
+DATABASE_URL=mongodb://localhost:27018/cynabackend
+
+# Clé secrète de signature et expiration pour les jetons JWT
+ACCESS_TOKEN_SECRET_KEY=votre_cle_secrete_jwt_ultra_robuste_ici
+ACCESS_TOKEN_EXPIRE_TIME=30d
+
+# Stripe (Clés secrètes de test)
+STRIPE_SECRET_KEY=sk_test_...
+
+# Configuration Mailtrap (SMTP pour les tests d'emails)
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USER=votre_identifiant_mailtrap
+MAIL_PASSWORD=votre_mot_de_passe_mailtrap
+```
+
+> [!IMPORTANT]
+> Notez que la base de données MongoDB configurée dans le fichier `docker-compose.yml` expose le port externe **27018** (qui mappe le port interne **27017** du conteneur). Veillez à utiliser `mongodb://localhost:27018/cynabackend` dans votre variable `DATABASE_URL` pour les accès hors conteneur.
+
+---
+
+### 🐳 Étape 3 : Démarrage du Conteneur MongoDB via Docker
+
+Pour exécuter la base de données isolée en arrière-plan, rendez-vous dans le répertoire du backend et lancez Docker Compose :
+
+```bash
+cd cyna_backend
+docker compose up -d
+```
+
+> [!TIP]
+> Vous pouvez vérifier le bon fonctionnement du service de base de données à tout moment en exécutant la commande `docker compose ps`.
+
+---
+
+### ⚙️ Étape 4 : Lancement du Serveur Backend (Nest.js)
+
+Une fois la base de données en cours d'exécution, installez les dépendances et démarrez l'API en mode développement :
+
+```bash
+# Se positionner dans le dossier backend (si ce n'est pas déjà fait)
+cd cyna_backend
+
+# Installer les dépendances
+npm install
+
+# Démarrer le serveur avec rechargement à chaud (Hot-Reload)
+npm run start:dev
+```
+
+L'API s'initialise par défaut sur le port **3000**, et Swagger génère la documentation interactive.
+
+---
+
+### 💻 Étape 5 : Lancement du Client Frontend (React + Vite)
+
+Ouvrez un nouveau terminal, placez-vous dans le dossier frontend, puis démarrez l'interface utilisateur :
+
+```bash
+cd Frontend_cyna
+
+# Installer les dépendances
+npm install
+
+# Lancer le serveur de développement Vite
+npm run dev
+```
+
+L'interface utilisateur de CYNA est maintenant accessible (par défaut à l'adresse `http://localhost:5173`).
+
+---
+
+## 🗺️ Cartographie des Services & Accès Locaux
+
+| Service | Point d'accès | Description |
+| :--- | :--- | :--- |
+| **Interface Frontend** | `http://localhost:5173` | Interface utilisateur SPA React moderne |
+| **Documentation API (Swagger)** | `http://localhost:3000/api/docs` | Point d'entrée de l'API et bac à sable de test des requêtes |
+| **Base de Données MongoDB** | `localhost:27018` | Instance NoSQL isolée via Docker |
+| **Console Stripe** | [dashboard.stripe.com](https://dashboard.stripe.com) | Suivi et validation des paiements et transactions de test |
+| **Boîte de Réception Mailtrap** | [mailtrap.io/inboxes](https://mailtrap.io/inboxes) | Capture des e-mails transactionnels (confirmation de souscription, etc.) |
+
+---
+
+## 🛠️ Maintenance & Commandes Utiles
+
+Pour surveiller, administrer et maintenir l'environnement de développement :
+
+* **Visualiser les logs en temps réel (Docker)** :
+  ```bash
+  docker compose logs -f
+  ```
+* **Arrêter proprement la base de données** :
+  ```bash
+  docker compose down
+  ```
+* **Arrêter et purger les données persistantes (Remise à zéro complète)** :
+  ```bash
+  docker compose down -v
+  ```
+* **Exécuter les suites de tests unitaires** :
+  ```bash
+  npm run test
+  ```
